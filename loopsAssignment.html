@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        background-color: black;
+      }
+      .main-bodyController {
+        margin: auto;
+        margin-top: 40px;
+        height: auto;
+        width: 40%;
+
+        border-radius: 15px;
+        box-shadow: 2px 2px 2px 2px rgba(255, 255, 255, 0.136);
+      }
+      input {
+        padding: 10px;
+      }
+      button {
+        background-color: blue;
+        color: white;
+        padding: 12px;
+        font-size: 15px;
+        border: none;
+        font-weight: 700;
+        border-radius: 15px;
+      }
+      h2 {
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-bodyController">
+      <input type="number" id="firstInput" />
+      <input type="number" id="secondInput" />
+      <button onclick="show()">click here</button>
+      <h2 id="first"></h2>
+      <!-- <h2 id="second"></h2> -->
+    </div>
+  </body>
+</html>
+<script>
+  // function show() {
+  //     let first =document.getElementById('first')
+  //     let firstInput = document.getElementById('firstInput')
+  //     let secondInput = document.getElementById('secondInput')
+  //     inputOne = +firstInput.value.trim()
+  //     inputTwo = +secondInput.value.trim()
+  //     for (let index = inputOne; index <= inputTwo; index++) {
+  //         console.log('output' + ' ' + index);
+  //         first.innerHTML = 'output' + ' ' + index
+
+  //         for (let secondIndex = 1; secondIndex <=  12; secondIndex++) {
+  // console.log(`${index}* ${secondIndex}  = ${index* secondIndex}`);
+  //             //   first.innerHTML =  `${index}* ${secondIndex}  = ${index* secondIndex}`
+  //         }
+  //     }
+  // }
+  alert("note: first input should be lesser than second input");
+  function show() {
+    let first = document.getElementById("first");
+    let firstInput = document.getElementById("firstInput");
+    let secondInput = document.getElementById("secondInput");
+    let inputOne = +firstInput.value.trim();
+    let inputTwo = +secondInput.value.trim();
+
+    let output = ""; // Accumulate all output here
+    if (inputOne > inputTwo || (inputOne == "") & (inputTwo == "")) {
+      alert("pls enter a valid input");
+    } else {
+      for (let index = inputOne; index <= inputTwo; index++) {
+        output += `<strong>Mutltiplication Table for ${index}</strong><br>`; // Add heading for each table
+
+        for (let secondIndex = 1; secondIndex <= 12; secondIndex++) {
+          output += `${index} × ${secondIndex} = ${index * secondIndex}<br>`;
+        }
+
+        output += `<br>`; // Add space between tables
+      }
+    }
+
+    first.innerHTML = output; // Display all at once
+  }
+</script>
